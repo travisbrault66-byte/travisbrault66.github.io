@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FireWatch — Data Deletion & Privacy Policy</title>
+  <title>FireWatch - Data Deletion & Privacy Policy</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       font-size: 16px;
       line-height: 1.7;
       color: #1a1a1a;
@@ -29,7 +29,7 @@
     .header p { font-size: 1.1rem; color: #aaa; margin-bottom: 6px; }
     .header .date { font-size: 0.85rem; color: #777; }
     .container {
-      max-width: 760px;
+      max-width: 820px;
       margin: 40px auto;
       background: white;
       border-radius: 12px;
@@ -91,12 +91,6 @@
       margin-top: 16px;
     }
     .contact-block p { margin: 0; }
-    .footer {
-      text-align: center;
-      padding: 32px 24px;
-      color: #999;
-      font-size: 0.85rem;
-    }
     .platform-note {
       background: #f9f9f9;
       border: 1px solid #e0e0e0;
@@ -107,6 +101,12 @@
     .platform-note p { margin: 0 0 6px; font-weight: 600; }
     .platform-note ul { margin: 6px 0 0 20px; }
     .platform-note ul li { margin-bottom: 4px; font-size: 14px; }
+    .footer {
+      text-align: center;
+      padding: 32px 24px;
+      color: #999;
+      font-size: 0.85rem;
+    }
     @media (max-width: 600px) {
       .container { padding: 28px 20px; margin: 16px; border-radius: 8px; }
       .header h1 { font-size: 1.8rem; }
@@ -114,157 +114,190 @@
   </style>
 </head>
 <body>
- 
+
 <div class="header">
   <h1>FireWatch</h1>
   <p>Data Deletion &amp; Privacy Policy</p>
-  <p class="date">Effective Date: April 29, 2026</p>
+  <p class="date">Effective Date: July 4, 2026</p>
 </div>
- 
+
 <div class="container">
- 
+
   <h2>1. Overview</h2>
-  <p>FireWatch is committed to giving you full control over your personal data. This document explains exactly what data we collect, where it is stored, and how you can request its deletion at any time.</p>
-  <p>This policy applies to all users of FireWatch regardless of location, and is designed to comply with the Apple App Store guidelines, Google Play Store guidelines, PIPEDA (Canada), CCPA (California), and GDPR principles.</p>
- 
+  <p>FireWatch gives users control over their account and personal data. This policy explains what data FireWatch collects, where it is stored, how it is used, and how you can request deletion.</p>
+  <p>This policy applies to FireWatch users and is intended to support Apple App Store and Google Play data-deletion requirements, as well as general privacy principles under laws such as PIPEDA, CCPA/CPRA, and GDPR where applicable.</p>
+  <div class="info-box">
+    <p>FireWatch is a wellness and operational-readiness app. It is not medical advice and should not be used to make emergency, clinical, or employment decisions.</p>
+  </div>
+
   <hr />
- 
+
   <h2>2. What Data We Collect and Where It Is Stored</h2>
-  <p>FireWatch stores your data in two places:</p>
- 
-  <h3>2.1 On Your Device (Local Storage)</h3>
-  <p>The following data is stored locally on your device:</p>
+  <p>FireWatch stores and processes data in several places: on your device, in FireWatch's Supabase cloud database, in Supabase Storage, and in limited third-party services used for analytics and push notifications.</p>
+
+  <h3>2.1 On Your Device</h3>
+  <p>The following data may be stored locally on your device:</p>
   <ul>
-    <li>Your health data synced from Apple Health or Google Health Connect (heart rate, HRV, sleep, workouts, steps)</li>
-    <li>Your readiness and recovery scores</li>
-    <li>Your shift schedule and call log history</li>
-    <li>App preferences and settings</li>
-    <li>Cached profile information</li>
+    <li>Raw or recently cached health data read from Apple Health or Google Health Connect, such as heart rate, resting heart rate, HRV, sleep, steps, workouts, and active calories burned</li>
+    <li>Health snapshots and health-history caches used to make the app faster and support background refresh</li>
+    <li>Readiness, recovery, strain, sleep, HRV, and trend calculations</li>
+    <li>Shift schedule, shift history, call logs, quiet-shift records, and daily readiness check-ins</li>
+    <li>App preferences, notification settings, onboarding status, and cached profile information</li>
+    <li>Account-scoped cached data used to keep data separated when multiple accounts use the same device</li>
   </ul>
-  <p>This data remains on your device and is not automatically uploaded to our servers. It is removed when you delete the app or clear app data from your device settings.</p>
- 
-  <h3>2.2 On Our Servers (Supabase Cloud Database)</h3>
-  <p>The following data is stored in our secure cloud database:</p>
+  <p>Deleting your account in the app clears FireWatch's account-scoped local cache for the active account. Deleting the app or clearing app data from your device settings removes local app data controlled by the operating system. Health data inside Apple Health or Google Health Connect is controlled by Apple, Google, and your device settings.</p>
+
+  <h3>2.2 In FireWatch's Supabase Cloud Database</h3>
+  <p>The following data may be stored in FireWatch's Supabase database:</p>
   <ul>
-    <li>Your account information — name, department, station, apparatus</li>
-    <li>Your authentication credentials (passwords are never stored in plain text)</li>
-    <li>Your crew membership and crew data</li>
-    <li>Your call logs and shift reports</li>
-    <li>Your readiness scores and historical data</li>
-    <li>Your earned badges and achievements</li>
-    <li>Your push notification token</li>
-    <li>Your notification history log</li>
+    <li>Account and profile data, including first name, last name, email/authentication account, department, station, apparatus, schedule settings, onboarding completion status, and profile photo URL</li>
+    <li>Approximate date of birth derived from the age you enter during onboarding, used for health and workout-load calculations</li>
+    <li>Crew membership, crew records, crew challenges, challenge progress, challenge badges, and leaderboard results</li>
+    <li>Call logs and shift logs, including call type, strain, description if entered, night-call status, shift dates, and quiet-shift records</li>
+    <li>Readiness scores, daily readiness check-ins, badges, achievements, and historical app metrics</li>
+    <li>Derived daily health metrics, including sleep hours, sleep efficiency, sleep context, average HRV and HRV type, resting heart rate, steps, metric date, and update timestamps</li>
+    <li>Derived per-shift report metrics, including shift window, call counts by category, sleep hours, strain score, HRV, readiness score, and baseline values</li>
+    <li>Push notification tokens, notification preferences, notification logs, and short-lived push receipt records used to deliver and troubleshoot notifications</li>
   </ul>
-  <p>This data persists in our cloud database until you delete your account or submit a deletion request.</p>
- 
+  <div class="info-box">
+    <p>FireWatch does not upload your full raw Apple Health or Google Health Connect record stream. It may upload derived daily and shift-level health aggregates so features such as syncing, badges, stats, crew challenges, leaderboard results, and notifications can work across devices.</p>
+  </div>
+
+  <h3>2.3 Profile Photos and Crew Photos</h3>
+  <p>If you add a profile photo or crew photo, FireWatch stores that image in Supabase Storage. Profile photos and crew photos are used for profile displays, crew rosters, and leaderboard experiences.</p>
+
+  <h3>2.4 Analytics and Error Reporting</h3>
+  <p>FireWatch may use PostHog to understand app usage, reliability, onboarding completion, health-connection success, crew joins, shift-report opens, purchase events, route/screen views, and safe error categories. FireWatch disables session replay, touch autocapture, and geo-IP enrichment in its PostHog configuration.</p>
+  <p>Analytics events may be linked to your FireWatch user ID after sign-in. FireWatch does not intentionally send raw health values, passwords, push tokens, email addresses, free-text error messages, or raw stack traces in analytics events.</p>
+
+  <h3>2.5 Third-Party Service Providers</h3>
+  <p>FireWatch relies on third-party providers to operate the app, including Supabase for authentication, database, storage, and edge functions; Expo for push-notification delivery; PostHog for analytics and error events; and Apple or Google for health data permissions and app-platform services.</p>
+
   <hr />
- 
+
   <h2>3. How to Delete Your Data</h2>
- 
-  <h3>3.1 Delete Your Account In-App (Recommended)</h3>
-  <p>You can delete your account and all associated data directly within FireWatch:</p>
- 
+
+  <h3>3.1 Delete Your Account In-App</h3>
+  <p>You can delete your account directly inside FireWatch:</p>
   <div class="steps-box">
     <p>Steps to delete your account:</p>
     <ul>
-      <li>Open FireWatch and go to the <strong>Profile tab</strong></li>
-      <li>Scroll to the bottom and tap <strong>"Delete Account"</strong></li>
-      <li>Read the confirmation warning — this action is permanent and cannot be undone</li>
-      <li>Tap <strong>"Confirm Delete"</strong> to proceed</li>
+      <li>Open FireWatch and go to the <strong>Profile</strong> tab</li>
+      <li>Scroll to the bottom and tap <strong>Delete Account</strong></li>
+      <li>Read the confirmation warning</li>
+      <li>Confirm deletion to permanently delete your account</li>
     </ul>
   </div>
- 
-  <p>When you delete your account in-app, the following happens immediately:</p>
+
+  <p>When you delete your account in-app, FireWatch attempts to do the following:</p>
   <ul>
-    <li>All your data is permanently deleted from our database — profile, calls, scores, badges, crew membership, push tokens, and notification logs</li>
-    <li>Your authentication account is deleted</li>
-    <li>All local data stored on your device is cleared</li>
-    <li>You are signed out and returned to the welcome screen</li>
+    <li>Remove your profile photo from FireWatch's Supabase Storage bucket</li>
+    <li>Delete your Supabase authentication account</li>
+    <li>Delete or cascade-delete your user-owned database records, including profile data, private profile data, daily health metrics, readiness scores, daily check-ins, calls, shift logs, shift report metrics, badges, crew membership rows, challenge progress, notification preferences, push tokens, notification logs, and leaderboard rows tied to your user ID</li>
+    <li>Clear the account-scoped FireWatch cache for the active account on your device</li>
+    <li>Attempt to revoke FireWatch's HealthKit permissions on iOS, where supported</li>
+    <li>Sign you out and return you to the unauthenticated experience</li>
   </ul>
- 
-  <h3>3.2 Request Deletion by Email</h3>
-  <p>If you are unable to access the app or prefer to submit a deletion request by email, contact us at:</p>
+
+  <div class="warning-box">
+    <p>Account deletion is permanent. Deleted account data cannot be restored by FireWatch.</p>
+  </div>
+
+  <h3>3.2 Shared Crew and Challenge Data</h3>
+  <p>Some crew and challenge records are shared with other users. When your account is deleted, your membership and user-owned records are removed, and shared records may be unlinked from your profile instead of being deleted if other crew members still rely on them.</p>
+  <p>If you created a crew and want the crew itself removed, contact us by email. We will review the request and remove or anonymize shared crew data where appropriate and technically possible.</p>
+
+  <h3>3.3 Request Deletion by Email</h3>
+  <p>If you cannot access the app, or if you want help deleting related analytics or shared records, email us at:</p>
   <p><a href="mailto:firewatchtravis@gmail.com"><strong>firewatchtravis@gmail.com</strong></a></p>
-  <p>Please include the following in your email:</p>
+  <p>Please include:</p>
   <ul>
     <li>Your full name</li>
     <li>The email address associated with your FireWatch account</li>
-    <li>A clear statement that you are requesting deletion of your account and all associated data</li>
+    <li>A clear statement that you are requesting deletion of your account and associated data</li>
+    <li>Whether you also want deletion of analytics person data associated with your FireWatch account, if available</li>
   </ul>
-  <p>We will process your request and confirm deletion within <strong>30 days</strong> of receiving your email.</p>
- 
+  <p>We may need to verify your identity before processing an email request. We will process verified deletion requests within <strong>30 days</strong>.</p>
+
   <hr />
- 
+
   <h2>4. What Happens After Deletion</h2>
-  <p>Once your account is deleted:</p>
+  <p>After account deletion is completed:</p>
   <ul>
-    <li>All personal data is permanently removed from our servers within 30 days</li>
-    <li>Your data <strong>cannot be recovered</strong> after deletion — this action is irreversible</li>
-    <li>Any crew you created will be dissolved and crew members will be removed</li>
-    <li>If you were a member of a crew, you will be removed from the crew member list</li>
-    <li>Your badges, scores, and call history cannot be transferred or exported before deletion</li>
+    <li>Your FireWatch authentication account is deleted</li>
+    <li>Your user-owned Supabase records are deleted from the active database or unlinked where shared records must remain for other users</li>
+    <li>Your profile photo is removed from FireWatch Storage when the removal request succeeds</li>
+    <li>Your push tokens are deleted so FireWatch no longer sends notifications to that account</li>
+    <li>Your account-scoped local FireWatch data is cleared from the active device</li>
+    <li>You lose access to badges, scores, calls, crews, challenges, and history associated with the deleted account</li>
   </ul>
+  <p>Backup copies, system logs, provider logs, and security records may persist for a limited time until normal retention cycles complete. FireWatch does not use backup copies to restore deleted accounts.</p>
   <div class="info-box">
-    <p>Note: Anonymized, aggregated statistical data that cannot be linked back to you may be retained for app improvement purposes.</p>
+    <p>Anonymized, aggregated, or de-identified statistics that cannot reasonably be linked back to you may be retained for app improvement, reliability, and reporting.</p>
   </div>
- 
+
   <hr />
- 
-  <h2>5. Data We Do Not Delete</h2>
-  <p>The following are not deleted as part of your account deletion request:</p>
+
+  <h2>5. Data We Do Not Control or Cannot Fully Delete</h2>
+  <p>The following are not fully controlled by FireWatch:</p>
   <ul>
-    <li><strong>Health data in Apple Health or Google Health Connect</strong> — FireWatch only reads this data and does not control it. To remove health data from Apple Health or Health Connect, do so directly in those apps on your device</li>
-    <li><strong>Device backups</strong> — Backup copies held by Apple or Google as part of your device backup are outside our control</li>
-    <li><strong>Legal records</strong> — Records we are required to retain by applicable law</li>
+    <li><strong>Apple Health and Google Health Connect data.</strong> FireWatch reads data you permit it to access. To delete source health records, use Apple Health, Google Health Connect, or your device settings.</li>
+    <li><strong>Device backups.</strong> Apple, Google, or your backup provider may retain device backups outside FireWatch's control.</li>
+    <li><strong>Third-party provider logs.</strong> Supabase, Expo, PostHog, Apple, and Google may retain operational, security, or delivery logs under their own retention policies.</li>
+    <li><strong>Legal and security records.</strong> We may retain records if required by law, fraud prevention, dispute resolution, or platform security obligations.</li>
+    <li><strong>Shared crew records.</strong> Some shared crew or challenge records may remain for other users, but your profile and user-owned data will be removed or unlinked.</li>
   </ul>
- 
+
   <hr />
- 
-  <h2>6. Data Portability</h2>
-  <p>FireWatch does not currently offer a data export feature. If you would like a copy of your data before deleting your account, please contact us at <a href="mailto:firewatchtravis@gmail.com">firewatchtravis@gmail.com</a> and we will provide what we are able to within 30 days.</p>
- 
-  <hr />
- 
-  <h2>7. Health Data — Special Note</h2>
-  <p>FireWatch reads health data from Apple Health (iOS) or Google Health Connect (Android) but does not permanently store raw health data on our servers. Health data is processed on your device to calculate readiness scores — the scores are stored, not the raw health readings.</p>
-  <p>To revoke FireWatch's access to your health data without deleting your account:</p>
- 
+
+  <h2>6. Revoke Health Data Access Without Deleting Your Account</h2>
+  <p>You can stop FireWatch from reading future health data without deleting your account.</p>
+
   <div class="platform-note">
-    <p>📱 On iOS:</p>
+    <p>On iOS:</p>
     <ul>
-      <li>Go to Settings → Privacy &amp; Security → Health → FireWatch</li>
-      <li>Turn off all permissions</li>
+      <li>Open Settings</li>
+      <li>Go to Privacy &amp; Security &gt; Health &gt; FireWatch</li>
+      <li>Turn off the health permissions you no longer want to share</li>
     </ul>
   </div>
- 
+
   <div class="platform-note">
-    <p>🤖 On Android:</p>
+    <p>On Android:</p>
     <ul>
-      <li>Go to Settings → Health Connect → App permissions → FireWatch</li>
-      <li>Turn off all permissions</li>
+      <li>Open Settings</li>
+      <li>Go to Health Connect &gt; App permissions &gt; FireWatch</li>
+      <li>Turn off the health permissions you no longer want to share</li>
     </ul>
   </div>
- 
+
+  <p>Revoking health access stops future reads. It does not automatically delete derived metrics already stored in FireWatch's database. To delete stored derived metrics, delete your account or submit a deletion request.</p>
+
   <hr />
- 
+
+  <h2>7. Data Portability</h2>
+  <p>FireWatch does not currently provide an automated export feature. If you want a copy of your data before deleting your account, email <a href="mailto:firewatchtravis@gmail.com">firewatchtravis@gmail.com</a>. We will provide what we are reasonably able to export within 30 days after verifying your request.</p>
+
+  <hr />
+
   <h2>8. Children's Data</h2>
-  <p>FireWatch is not intended for users under 18 years of age. If you believe a child under 18 has created an account, please contact us at <a href="mailto:firewatchtravis@gmail.com">firewatchtravis@gmail.com</a> and we will delete the account immediately.</p>
- 
+  <p>FireWatch is intended for firefighters, first responders, and related adult users. It is not directed to children under 13. If you believe a child has created a FireWatch account or provided personal data, contact us at <a href="mailto:firewatchtravis@gmail.com">firewatchtravis@gmail.com</a> and we will take appropriate steps to delete the account and associated data.</p>
+
   <hr />
- 
+
   <h2>9. Contact</h2>
-  <p>For any questions about your data, deletion requests, or privacy concerns:</p>
+  <p>For questions about your data, privacy, or deletion requests:</p>
   <div class="contact-block">
     <p><strong>Travis Brault</strong><br />
     Developer, FireWatch<br />
     <a href="mailto:firewatchtravis@gmail.com">firewatchtravis@gmail.com</a></p>
   </div>
- 
+
 </div>
- 
+
 <div class="footer">
   &copy; 2026 Travis Brault. All rights reserved.
 </div>
- 
+
 </body>
 </html>
